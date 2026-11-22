@@ -1924,6 +1924,7 @@
     <Content Include="Catalogo\Catalogo.js" />
     <Content Include="CerrarSesion.aspx" />
     <Content Include="Clientes\Cliente.aspx" />
+    <Content Include="Clientes\Cliente.js" />
     <Content Include="Configuracion\Configuracion.aspx" />
     <Content Include="Contact.aspx" />
     <Content Include="Default.aspx" />

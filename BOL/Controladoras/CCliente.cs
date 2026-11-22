@@ -28,7 +28,7 @@ namespace BOL.Controladora
 
         internal static List<Cliente> GetAllClientes()
         {
-            var response = (from o in DAO.Current.Cliente
+            var response = (from o in DAO.Current.Cliente.Include("Registro_Movimientos")
                             select o).ToList();
 
             return response;
