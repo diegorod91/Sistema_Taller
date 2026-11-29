@@ -5,7 +5,7 @@
     <page title="Taller" icon="fas fa-tools"  href="~/Taller/NuevaOrden.aspx" />
     <page title="Ordenes de reparación" icon="fas fa-tools"  href="~/Taller/ListadoOrdenes.aspx" />
     <page title="Stock" icon="fas fa-store" href="~/Stock.aspx" />
-    <page title="Clientes" icon="fas fa-user" href="~/Cliente.aspx" />
+    <page title="Clientes" icon="fas fa-user" href="~/Clientes/Cliente.aspx" />
 
 
   </navigation>
@@ -34,6 +34,6 @@
       <page title="Notificaciones" icon="fas fa-bell" href="~/ejemplos/notificacion/index.aspx" />
       <page title="Consulta Dinamica" icon="fas fa-search" href="~/ejemplos/consulta/consulta.aspx" />
     </pages>
-
+     <page title="Clientes" icon="fas fa-user" href="~/Clientes/NuevoCliente.aspx" />
   </notnavigation>
 </permisos>

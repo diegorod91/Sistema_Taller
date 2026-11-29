@@ -33,13 +33,13 @@ namespace SolucionBase.Clientes
         protected global::System.Web.UI.WebControls.Panel pnlGrillaClientes;
 
         /// <summary>
-        /// Control btnNuevoClienteListado.
+        /// Control BTN_NuevoCliente.
         /// </summary>
         /// <remarks>
         /// Campo generado automáticamente.
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.LinkButton btnNuevoClienteListado;
+        protected global::System.Web.UI.WebControls.LinkButton BTN_NuevoCliente;
 
         /// <summary>
         /// Control ltrTotalClientes.
@@ -249,6 +249,24 @@ namespace SolucionBase.Clientes
         protected global::System.Web.UI.WebControls.Repeater rptHistorialOrdenes;
 
         /// <summary>
+        /// Control hfIdOrdenSeleccionada.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField hfIdOrdenSeleccionada;
+
+        /// <summary>
+        /// Control btnSeleccionarOrden.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.LinkButton btnSeleccionarOrden;
+
+        /// <summary>
         /// Control ltrCantEquipos.
         /// </summary>
         /// <remarks>
@@ -265,6 +283,105 @@ namespace SolucionBase.Clientes
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Repeater rptEquiposCliente;
+
+        /// <summary>
+        /// Control pnlAltaCliente.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlAltaCliente;
+
+        /// <summary>
+        /// Control btnCancelarAltaCliente.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.LinkButton btnCancelarAltaCliente;
+
+        /// <summary>
+        /// Control TB_AltaNombre.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox TB_AltaNombre;
+
+        /// <summary>
+        /// Control TB_AltaDocumento.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox TB_AltaDocumento;
+
+        /// <summary>
+        /// Control TB_AltaTelefono.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox TB_AltaTelefono;
+
+        /// <summary>
+        /// Control TB_AltaCelular.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox TB_AltaCelular;
+
+        /// <summary>
+        /// Control TB_AltaEmail.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox TB_AltaEmail;
+
+        /// <summary>
+        /// Control TB_AltaDireccion.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox TB_AltaDireccion;
+
+        /// <summary>
+        /// Control ltrMensajeAlta.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Literal ltrMensajeAlta;
+
+        /// <summary>
+        /// Control btnGuardarNuevoCliente.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnGuardarNuevoCliente;
+
+        /// <summary>
+        /// Control btnIrNuevaOrdenTrasAlta.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnIrNuevaOrdenTrasAlta;
 
         /// <summary>
         /// Control hfIdClienteSeleccionado.

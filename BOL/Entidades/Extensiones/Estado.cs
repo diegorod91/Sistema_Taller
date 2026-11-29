@@ -13,5 +13,11 @@ namespace BOL.Entidades
         {
             return CEstado.GetAllEstados();
         }
+        public static Estado GetNombreEstadoById(int idestado)
+        {
+            return (from o in DAO.Current.Estado
+                    where o.Id == idestado
+                    select o).SingleOrDefault();
+        }
     }
 }

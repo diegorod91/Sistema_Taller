@@ -28,3 +28,15 @@ function seleccionarFilaCliente(elementoTr, idCliente) {
         __doPostBack(clienteConfig.btnSeleccionarUniqueId, "");
     }
 }
+function seleccionarOrdenHistorial(idOrden) {
+    if (typeof clienteConfig === "undefined") return;
+
+    var hfOrden = document.getElementById(clienteConfig.hfIdOrdenId);
+    if (hfOrden) {
+        hfOrden.value = idOrden;
+    }
+
+    if (typeof __doPostBack === "function") {
+        __doPostBack(clienteConfig.btnSeleccionarOrdenUniqueId, "");
+    }
+}

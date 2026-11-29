@@ -44,7 +44,7 @@ namespace BOL.Controladora
 
         internal static Cliente ObtenerPorId(int idCliente)
         {
-            var response = (from o in DAO.Current.Cliente
+            var response = (from o in DAO.Current.Cliente.Include("Registro_Movimientos")
                             where o.Id == idCliente
                             select o).FirstOrDefault();
             return response;

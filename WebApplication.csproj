@@ -1925,6 +1925,7 @@
     <Content Include="CerrarSesion.aspx" />
     <Content Include="Clientes\Cliente.aspx" />
     <Content Include="Clientes\Cliente.js" />
+    <Content Include="Clientes\NuevoCliente.aspx" />
     <Content Include="Configuracion\Configuracion.aspx" />
     <Content Include="Contact.aspx" />
     <Content Include="Default.aspx" />
@@ -4733,6 +4734,13 @@
     </Compile>
     <Compile Include="Clientes\Cliente.aspx.designer.cs">
       <DependentUpon>Cliente.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Clientes\NuevoCliente.aspx.cs">
+      <DependentUpon>NuevoCliente.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Clientes\NuevoCliente.aspx.designer.cs">
+      <DependentUpon>NuevoCliente.aspx</DependentUpon>
     </Compile>
     <Compile Include="Configuracion\Configuracion.aspx.cs">
       <DependentUpon>Configuracion.aspx</DependentUpon>
