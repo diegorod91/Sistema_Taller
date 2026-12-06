@@ -331,14 +331,14 @@ namespace SolucionBase.Taller
             TB_Correo.Text = "";
 
             // 2. Restaurar estilos visuales originales (Azul / Primary)
-            DivCardHeader.Attributes["class"] = "card-header bg-primary text-white";
-            pnlBoxCliente.CssClass = "card card-outline card-primary shadow-sm mb-4";
+            DivCardHeader.Attributes["class"] = "card-header bg-info text-white";
+            pnlBoxCliente.CssClass = "card card-outline card-info shadow-sm mb-4";
             iconTitulo.Attributes["class"] = "fas fa-user-plus mr-2";
             ltrTituloModal.Text = "Alta de Nuevo Cliente";
 
             // 3. Restaurar botones
             btnGuardarCliente.Text = "Guardar Cliente";
-            btnGuardarCliente.CssClass = "btn btn-primary";
+            btnGuardarCliente.CssClass = "btn btn-info";
         }
         private Cliente NuevoCliente()
         {

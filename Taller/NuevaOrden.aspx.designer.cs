@@ -105,15 +105,6 @@ namespace SolucionBase.Taller
         protected global::System.Web.UI.WebControls.TextBox TB_DNI;
 
         /// <summary>
-        /// Control TB_Direccion.
-        /// </summary>
-        /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox TB_Direccion;
-
-        /// <summary>
         /// Control TB_Telefono.
         /// </summary>
         /// <remarks>
@@ -139,6 +130,15 @@ namespace SolucionBase.Taller
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox TB_Correo;
+
+        /// <summary>
+        /// Control TB_Direccion.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox TB_Direccion;
 
         /// <summary>
         /// Control btnCancelar.

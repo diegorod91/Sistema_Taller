@@ -41,11 +41,11 @@
                 <!-- BOX OPCIONAL: ALTA DE CLIENTE (Panel desplegable) -->
                 <asp:UpdatePanel ID="upBoxCliente" runat="server">
                     <ContentTemplate>
-                        <asp:Panel ID="pnlBoxCliente" runat="server" CssClass="card card-outline card-primary shadow-sm mb-4" Visible="false">
-                            <div runat="server" id="DivCardHeader" class="card-header bg-primary  text-white">
+                        <asp:Panel ID="pnlBoxCliente" runat="server" CssClass="card card-outline card-info shadow-sm mb-4" Visible="false">
+                            <div runat="server" id="DivCardHeader" class="card-header bg-info text-white">
                                 <h3 class="card-title mb-0 font-weight-bold">
                                     <i id="iconTitulo" runat="server" class="fas fa-user-plus mr-2"></i>
-                                    <asp:Literal ID="ltrTituloModal" runat="server" Text="Alta de Nuevo Cliente"></asp:Literal>
+                                    <asp:Literal ID="ltrTituloModal" runat="server" Text="Alta nuevo cliente"></asp:Literal>
                                 </h3>
                                 <div class="card-tools">
                                     <asp:LinkButton ID="btnCerrarBox" runat="server" CssClass="btn btn-tool text-white" OnClick="btnCancelar_Click" CausesValidation="false">
@@ -56,38 +56,34 @@
 
                             <div class="card-body">
                                 <asp:HiddenField ID="hfClienteId" runat="server" Value="0" />
-
-                                <div class="row">
-                                    <div class="col-md-8 form-group mb-3">
-                                        <label>Nombre y apellido <span class="text-danger">*</span></label>
-                                        <asp:TextBox ID="TB_NombreApellido" runat="server" CssClass="form-control" Placeholder="Ej: Juan Pérez"></asp:TextBox>
-                                    </div>
-                                    <div class="col-md-4 form-group mb-3">
-                                        <label>DNI / Documento</label>
-                                        <asp:TextBox ID="TB_DNI" runat="server" CssClass="form-control" Placeholder="Ej: 12345678"></asp:TextBox>
-                                    </div>
+                                <div class="form-group mb-3">
+                                    <label class="text-muted font-weight-bold small">Nombre / Razón social <span class="text-danger">*</span></label>
+                                    <asp:TextBox ID="TB_NombreApellido" runat="server" CssClass="form-control" Placeholder="Ej: Juan Pérez"></asp:TextBox>
                                 </div>
 
                                 <div class="row">
                                     <div class="col-md-6 form-group mb-3">
-                                        <label>Dirección</label>
-                                        <asp:TextBox ID="TB_Direccion" runat="server" CssClass="form-control" Placeholder="Ej: Calle 123, Ciudad"></asp:TextBox>
+                                        <label class="text-muted font-weight-bold small">DNI / CUIT </label>
+                                        <asp:TextBox ID="TB_DNI" runat="server" CssClass="form-control" Placeholder="Ej: 12345678"></asp:TextBox>
                                     </div>
-                                    <div class="col-md-3 form-group mb-3">
-                                        <label>Teléfono Principal <span class="text-danger">*</span></label>
+                                    <div class="col-md-6 form-group mb-3">
+                                        <label class="text-muted font-weight-bold small">Teléfono Principal <span class="text-danger">*</span></label>
                                         <asp:TextBox ID="TB_Telefono" runat="server" CssClass="form-control" Placeholder="Ej: 123-456-7890"></asp:TextBox>
                                     </div>
-                                    <div class="col-md-3 form-group mb-3">
-                                        <label>Teléfono Secundario</label>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 form-group mb-3">
+                                        <label class="text-muted font-weight-bold small"> Teléfono Secundario</label>
                                         <asp:TextBox ID="TB_TelefonoSecundario" runat="server" CssClass="form-control" Placeholder="Ej: 123-456-7890"></asp:TextBox>
                                     </div>
-                                </div>
-
-                                <div class="row">
-                                    <div class="col-md-12 form-group mb-0">
-                                        <label>Correo Electrónico (Opcional)</label>
+                                    <div class="col-md-6 form-group mb-3">
+                                        <label class="text-muted font-weight-bold small">Correo Electrónico</label>
                                         <asp:TextBox ID="TB_Correo" runat="server" CssClass="form-control" Placeholder="Ej: juan.perez@example.com"></asp:TextBox>
                                     </div>
+                                </div>
+                                <div class="form-group mb-3">
+                                    <label class="text-muted font-weight-bold small">Dirección</label>
+                                    <asp:TextBox ID="TB_Direccion" runat="server" CssClass="form-control" Placeholder="Ej: Calle 123, Ciudad"></asp:TextBox>
                                 </div>
                             </div>
 
@@ -379,7 +375,7 @@
                 <!-- BOTONES GLOBALES DE LA ORDEN -->
             </ContentTemplate>
         </asp:UpdatePanel>
-        <div class="row mb-4" style="padding:0px 0px 10px 0px">
+        <div class="row mb-4" style="padding: 0px 0px 10px 0px">
             <div class="col-12 text-right">
                 <a href="../Default.aspx" class="btn btn-default mr-2">Cancelar</a>
                 <asp:Button ID="btnGuardarOrden" runat="server" Text="Guardar Orden"
@@ -460,18 +456,18 @@
         </div>
     </div>
     <script type="text/javascript">
-var idTextBoxClave = '<%= TB_ClaveEquipo.ClientID %>';
+       var idTextBoxClave = '<%= TB_ClaveEquipo.ClientID %>';
     
     // Fuerza la limpieza del fondo oscuro si el modal se cierra
-    $('#ModalAltaMarca').on('hidden.bs.modal', function () {
-        $('body').removeClass('modal-open');
-        $('.modal-backdrop').remove();
-    });
-$('#modalAltaModelo').on('hidden.bs.modal', function () {
-        $('body').removeClass('modal-open');
-        $('.modal-backdrop').remove();
-    });
+         $('#ModalAltaMarca').on('hidden.bs.modal', function () {
+             $('body').removeClass('modal-open');
+             $('.modal-backdrop').remove();
+         });
+         $('#modalAltaModelo').on('hidden.bs.modal', function () {
+             $('body').removeClass('modal-open');
+             $('.modal-backdrop').remove();
+         });
     </script>
 
-    <script src="NuevaOrden.js?v=1"></script>
+    <script src="NuevaOrden.js?v=2"></script>
 </asp:Content>

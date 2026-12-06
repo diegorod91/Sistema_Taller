@@ -258,7 +258,7 @@
                     <div class="card card-outline card-info shadow-sm mb-4">
                         <div class="card-header bg-info text-white">
                             <h3 class="card-title font-weight-bold mb-0">
-                                <i class="fas fa-user-plus mr-2"></i>Datos del nuevo cliente
+                                <i class="fas fa-user-plus mr-2"></i>Alta nuevo cliente
                             </h3>
                         </div>
                         <div class="card-body">
@@ -284,7 +284,7 @@
                                     <asp:TextBox ID="TB_AltaCelular" runat="server" CssClass="form-control"></asp:TextBox>
                                 </div>
                                 <div class="col-md-6 form-group mb-3">
-                                    <label class="text-muted font-weight-bold small">EMAIL</label>
+                                    <label class="text-muted font-weight-bold small">EMAIL / Correo Electrónico</label>
                                     <asp:TextBox ID="TB_AltaEmail" runat="server" CssClass="form-control"></asp:TextBox>
                                 </div>
                             </div>
