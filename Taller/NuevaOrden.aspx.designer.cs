@@ -230,14 +230,11 @@ namespace SolucionBase.Taller
         /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton LNK_NuevoModelo;
 
-        /// <summary>
-        /// Control TB_Imei.
-        /// </summary>
-        /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox TB_Imei;
+        protected global::System.Web.UI.WebControls.TextBox TB_Color;
+        protected global::System.Web.UI.WebControls.Panel pnlIdentificadoresMoviles;
+        protected global::System.Web.UI.WebControls.TextBox TB_IMEI1;
+        protected global::System.Web.UI.WebControls.TextBox TB_IMEI2;
+        protected global::System.Web.UI.WebControls.TextBox TB_NumeroSerie;
 
         /// <summary>
         /// Control UpdatePanel1.
@@ -472,6 +469,10 @@ namespace SolucionBase.Taller
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label LBL_Accesorios;
+        protected global::System.Web.UI.WebControls.CheckBox CHK_PantallaBien;
+        protected global::System.Web.UI.WebControls.Label LBL_PantallaBien;
+        protected global::System.Web.UI.WebControls.CheckBox CHK_TactilBien;
+        protected global::System.Web.UI.WebControls.Label LBL_TactilBien;
 
         /// <summary>
         /// Control TB_Presupuesto.
@@ -544,6 +545,7 @@ namespace SolucionBase.Taller
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlAnchor lnkWhatsAppModal;
+        protected global::System.Web.UI.HtmlControls.HtmlAnchor lnkComprobante;
 
         /// <summary>
         /// Control btnCerrarModal.

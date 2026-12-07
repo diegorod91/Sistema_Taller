@@ -62,7 +62,8 @@ namespace SolucionBase.Taller
                 }
 
                 LBL_EquipoEditar.Text = equipoCompleto;
-                txtFallaEditar.Text = orden.Observaciones;
+                var equipoOrden = orden.Equipo_Orden.FirstOrDefault();
+                txtFallaEditar.Text = equipoOrden == null ? string.Empty : equipoOrden.FallaReportada;
                 LBL_Direccion.Text = orden.Cliente.Domicilio;
                 LBL_TelPrincipal.Text = orden.Cliente.Telefono;
                 LBL_TelSecundario.Text = orden.Cliente.Telefono_Alternativo;
@@ -190,14 +191,12 @@ namespace SolucionBase.Taller
 
             // Recoges los nuevos valores de los TextBox del modal
             //string nuevoEquipo = LBL_EquipoEditar.Text.Trim();
-            string nuevaFalla = txtFallaEditar.Text.Trim();
+            string nuevaFallaReportada = txtFallaEditar.Text.Trim();
 
             Registro_Movimientos updateOrden = Registro_Movimientos.GetById(idOrden);
             updateOrden.Id = idOrden;
             updateOrden.IdModelo = Convert.ToInt32(ddlModeloEditar.SelectedValue);
-            updateOrden.Observaciones = nuevaFalla;
-            // Llamas a tu método de actualización en la capa de negocio/datos
-            int rta = updateOrden.RegistroMovimiento_Update(Usuario);
+            int rta = updateOrden.RegistroMovimiento_UpdateConFallaReportada(nuevaFallaReportada, Usuario);
             if (rta != 0)
             {
                 string script = "$('#modalEditarOrden').modal('hide');";

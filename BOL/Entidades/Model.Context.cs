@@ -39,6 +39,12 @@ namespace BOL.Entidades
         public virtual DbSet<TipoOperacion> TipoOperacion { get; set; }
         public virtual DbSet<Registro_Tareas> Registro_Tareas { get; set; }
         public virtual DbSet<ConfiguracionTaller> ConfiguracionTaller { get; set; }
+        public virtual DbSet<Accesorio_EquipoOrden> Accesorio_EquipoOrden { get; set; }
+        public virtual DbSet<Catalogo_Accesorio> Catalogo_Accesorio { get; set; }
+        public virtual DbSet<Catalogo_PuntoRevision> Catalogo_PuntoRevision { get; set; }
+        public virtual DbSet<Equipo_Orden> Equipo_Orden { get; set; }
+        public virtual DbSet<Foto_EquipoOrden> Foto_EquipoOrden { get; set; }
+        public virtual DbSet<Revision_Equipo> Revision_Equipo { get; set; }
     
         public virtual ObjectResult<Nullable<int>> Modelo_Save(string xMLModelo, string xmlUsuario)
         {
@@ -205,21 +211,21 @@ namespace BOL.Entidades
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Nullable<int>>("TAller_Save", xMLParameter, imgLogoParameter, xmlUsuarioParameter);
         }
     
-        public virtual ObjectResult<Nullable<int>> Taller_Update(string xML, string imgLogo, string xmlUsuario)
+        public virtual ObjectResult<Nullable<int>> Taller_Update(string xML, string xmlUsuario, string logoUrl)
         {
             var xMLParameter = xML != null ?
                 new ObjectParameter("XML", xML) :
                 new ObjectParameter("XML", typeof(string));
     
-            var imgLogoParameter = imgLogo != null ?
-                new ObjectParameter("ImgLogo", imgLogo) :
-                new ObjectParameter("ImgLogo", typeof(string));
-    
             var xmlUsuarioParameter = xmlUsuario != null ?
-                new ObjectParameter("XmlUsuario", xmlUsuario) :
-                new ObjectParameter("XmlUsuario", typeof(string));
+                new ObjectParameter("xmlUsuario", xmlUsuario) :
+                new ObjectParameter("xmlUsuario", typeof(string));
     
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Nullable<int>>("Taller_Update", xMLParameter, imgLogoParameter, xmlUsuarioParameter);
+            var logoUrlParameter = logoUrl != null ?
+                new ObjectParameter("LogoUrl", logoUrl) :
+                new ObjectParameter("LogoUrl", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Nullable<int>>("Taller_Update", xMLParameter, xmlUsuarioParameter, logoUrlParameter);
         }
     }
 }

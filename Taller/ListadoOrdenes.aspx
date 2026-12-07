@@ -238,7 +238,7 @@
                     <div class="row">
 
                         <div class="col-md-12 form-group">
-                            <label>Falla / Observaciones:</label>
+                            <label>Falla reportada por el cliente:</label>
                             <asp:TextBox ID="txtFallaEditar" runat="server" CssClass="form-control" TextMode="MultiLine" Rows="3"></asp:TextBox>
                         </div>
                     </div>

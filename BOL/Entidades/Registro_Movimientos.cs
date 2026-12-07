@@ -19,6 +19,7 @@ namespace BOL.Entidades
         {
             this.DetalleMovimiento = new HashSet<DetalleMovimiento>();
             this.Registro_Tareas = new HashSet<Registro_Tareas>();
+            this.Equipo_Orden = new HashSet<Equipo_Orden>();
         }
     
         public int Id { get; set; }
@@ -33,6 +34,7 @@ namespace BOL.Entidades
         public Nullable<decimal> PresupuestoInicial { get; set; }
         public Nullable<decimal> AnticipoCliente { get; set; }
         public Nullable<System.DateTime> FechaModificacion { get; set; }
+        public string Clave { get; set; }
     
         public virtual Cliente Cliente { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
@@ -43,5 +45,8 @@ namespace BOL.Entidades
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         [System.Xml.Serialization.XmlIgnore]
         public virtual ICollection<Registro_Tareas> Registro_Tareas { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        [System.Xml.Serialization.XmlIgnore]
+        public virtual ICollection<Equipo_Orden> Equipo_Orden { get; set; }
     }
 }

@@ -175,9 +175,27 @@
                                 <i class="fas fa-plus mr-1"></i>
                                 </asp:LinkButton>
                             </div>
+                        </div>
+                        <div class="row">
                             <div class="col-md-4 form-group">
-                                <label>IMEI / Número de Serie</label>
-                                <asp:TextBox ID="TB_Imei" runat="server" CssClass="form-control" Placeholder="Ej: 35298110... o Número de Serie"></asp:TextBox>
+                                <label>Color</label>
+                                <asp:TextBox ID="TB_Color" runat="server" CssClass="form-control" MaxLength="50" />
+                            </div>
+                            <asp:Panel ID="pnlIdentificadoresMoviles" runat="server" CssClass="col-md-8">
+                                <div class="row">
+                                    <div class="col-md-6 form-group">
+                                        <label>IMEI 1</label>
+                                        <asp:TextBox ID="TB_IMEI1" runat="server" CssClass="form-control" MaxLength="30" />
+                                    </div>
+                                    <div class="col-md-6 form-group">
+                                        <label>IMEI 2 (si corresponde)</label>
+                                        <asp:TextBox ID="TB_IMEI2" runat="server" CssClass="form-control" MaxLength="30" />
+                                    </div>
+                                </div>
+                            </asp:Panel>
+                            <div class="col-md-6 form-group">
+                                <label>Número de serie</label>
+                                <asp:TextBox ID="TB_NumeroSerie" runat="server" CssClass="form-control" MaxLength="80" />
                             </div>
                         </div>
                     </div>
@@ -344,6 +362,14 @@
                                             <asp:CheckBox ID="CHK_Accesorios" runat="server" CssClass="form-check-input" />
                                             <asp:Label ID="LBL_Accesorios" runat="server" AssociatedControlID="CHK_Accesorios" CssClass="form-check-label ml-1">Con Funda</asp:Label>
                                         </div>
+                                        <div class="col-4 form-check mb-2">
+                                            <asp:CheckBox ID="CHK_PantallaBien" runat="server" CssClass="form-check-input" />
+                                            <asp:Label ID="LBL_PantallaBien" runat="server" AssociatedControlID="CHK_PantallaBien" CssClass="form-check-label ml-1">Pantalla funciona</asp:Label>
+                                        </div>
+                                        <div class="col-4 form-check mb-2">
+                                            <asp:CheckBox ID="CHK_TactilBien" runat="server" CssClass="form-check-input" />
+                                            <asp:Label ID="LBL_TactilBien" runat="server" AssociatedControlID="CHK_TactilBien" CssClass="form-check-label ml-1">Táctil funciona</asp:Label>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -443,31 +469,21 @@
                 </div>
                 <div class="modal-body text-center">
                     <p>La orden se guardó correctamente en el taller.</p>
-                    <p>¿Deseas enviarle el comprobante al cliente por WhatsApp?</p>
+                    <p>Desde aquí puedes abrir el comprobante o enviar el aviso por WhatsApp.</p>
+
+                    <a id="lnkComprobante" runat="server" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-lg" style="margin-right: 10px;">
+                        <i class="fas fa-file-pdf"></i> Abrir comprobante
+                    </a>
 
                     <!-- Enlace directo: al ser un clic real del usuario, el navegador JAMÁS lo bloquea -->
-                    <a id="lnkWhatsAppModal" runat="server" href="#" target="_blank" class="btn btn-success btn-lg" style="margin-right: 10px;">
+                    <a id="lnkWhatsAppModal" runat="server" href="#" target="_blank" rel="noopener" class="btn btn-success btn-lg" style="margin-right: 10px;">
                         <i class="fa fa-whatsapp"></i>Enviar WhatsApp
                     </a>
 
-                    <asp:Button ID="btnCerrarModal" runat="server" CssClass="btn btn-secondary btn-lg" Text="Continuar sin WhatsApp" OnClick="btnCerrarModal_Click" />
+                    <asp:Button ID="btnCerrarModal" runat="server" CssClass="btn btn-secondary btn-lg" Text="Cerrar" OnClick="btnCerrarModal_Click" />
                 </div>
             </div>
         </div>
     </div>
-    <script type="text/javascript">
-       var idTextBoxClave = '<%= TB_ClaveEquipo.ClientID %>';
-    
-    // Fuerza la limpieza del fondo oscuro si el modal se cierra
-         $('#ModalAltaMarca').on('hidden.bs.modal', function () {
-             $('body').removeClass('modal-open');
-             $('.modal-backdrop').remove();
-         });
-         $('#modalAltaModelo').on('hidden.bs.modal', function () {
-             $('body').removeClass('modal-open');
-             $('.modal-backdrop').remove();
-         });
-    </script>
-
-    <script src="NuevaOrden.js?v=2"></script>
+    <script src="NuevaOrden.js?v=3"></script>
 </asp:Content>

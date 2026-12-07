@@ -38,12 +38,15 @@ namespace SolucionBase.Taller
             DDL_TipoOperacion.Fill(TipoOperacion.GetAllTiposOperacion(), "Id", "Nombre", true);
             DDL_Estado.Fill(Estado.GetAllEstados(), "Id", "Nombre", true);
 
+            ActualizarCamposIdentificacion();
+
 
         }
 
 
         protected void ddlCategoria_SelectedIndexChanged(object sender, EventArgs e)
         {
+            ActualizarCamposIdentificacion();
             int idCategoria = Convert.ToInt32(ddlCategoria.SelectedValue);
 
             if (idCategoria > 0)
@@ -61,6 +64,17 @@ namespace SolucionBase.Taller
             // Al cambiar la categoría, se resetea el combo de modelos
             ddlModelo.Items.Clear();
             ddlModelo.Items.Insert(0, new ListItem("Seleccione..", "0"));
+        }
+
+        private void ActualizarCamposIdentificacion()
+        {
+            string categoria = ddlCategoria.SelectedItem == null
+                ? string.Empty
+                : ddlCategoria.SelectedItem.Text.Trim().ToLowerInvariant();
+
+            // Celulares y tablets suelen identificarse por IMEI. El número de serie
+            // permanece separado y disponible para cualquier categoría.
+            pnlIdentificadoresMoviles.Visible = categoria.Contains("celular") || categoria.Contains("tablet");
         }
 
         protected void ddlMarca_SelectedIndexChanged(object sender, EventArgs e)
@@ -110,22 +124,20 @@ namespace SolucionBase.Taller
                 decimal totalPresupuesto = Convert.ToDecimal(TB_Presupuesto.Text.Replace('.', ','));
                 decimal anticipo = string.IsNullOrEmpty(TB_Anticipo.Text) ? 0 : Convert.ToDecimal(TB_Anticipo.Text.Replace('.', ','));
 
-                // 2. Consolidar toda la info de recepción en el campo Observaciones
+                // Mantener las observaciones generales legibles; los datos del equipo
+                // y la revisión física se guardan en sus tablas relacionadas.
                 string falla = TB_Observaciones.Text.Trim();
                 string clave = TB_ClaveEquipo.Text.Trim();
                 LoginXML usuario = Session["Usuario"] as LoginXML;
                 //string observacionesExtras = txtObservaciones?.Text.Trim() ?? ""; // Por si tienes un cuadro de notas extra
                 string nombreTecnico = usuario.Nomyape;
-                string observacionesCompletas = $"[Falla]: {falla} | " +
-                                                $"[Clave/PIN]: {(string.IsNullOrEmpty(clave) ? "Ninguna" : clave)} | " +
-                                                $"[Estado Físico]: {EstadoFisicoGlobal} | " +
-                                                $"[Seña/Anticipo]: ${anticipo} |" +
-                                                $"[Recibió/Técnico]: {nombreTecnico}";
+                string observacionesCompletas = $"[Seña/Anticipo]: ${anticipo} | [Recibió/Técnico]: {nombreTecnico}";
                 //$"[Notas]: {observacionesExtras}";
                 Registro_Movimientos nuevoMovimiento = new Registro_Movimientos();
                 nuevoMovimiento.IdCliente = idCliente;
                 nuevoMovimiento.IdModelo = idModelo;
                 nuevoMovimiento.Observaciones = observacionesCompletas;
+                nuevoMovimiento.Clave = string.IsNullOrWhiteSpace(clave) ? null : clave;
                 nuevoMovimiento.FechaEntrega = fechaEntrega;
                 nuevoMovimiento.IdEstado = estadoInicial;
                 nuevoMovimiento.IdTipoOperacion = tipoOperacion;
@@ -135,75 +147,67 @@ namespace SolucionBase.Taller
                 nuevoMovimiento.FechaIngreso = DateTime.Now;
 
                 usuario = Session["Usuario"] as LoginXML;
-                int idOrden = nuevoMovimiento.RegistroMovimiento_Save(usuario);
-
-
-
-                // 4. Envío automático por WhatsApp si corresponde
-                if (idOrden > 0 && CHK_AvisoWhatsapp.Checked)
+                var equipo = new Equipo_Orden
                 {
-                    //int idCliente = Convert.ToInt32(ddlCliente.SelectedValue); // O hfIdCliente.Value
+                    Color = TB_Color.Text.Trim(),
+                    IMEI1 = TB_IMEI1.Text.Trim(),
+                    IMEI2 = TB_IMEI2.Text.Trim(),
+                    NumeroSerie = TB_NumeroSerie.Text.Trim(),
+                    FallaReportada = falla,
+                    ObservacionTecnica = null,
+                    FechaAlta = DateTime.Now
+                };
 
-                    // Traemos los datos del cliente desde tu lógica de negocio
-                    Cliente cliente = Cliente.ObtenerPorId(idCliente);
-
-                    if (cliente != null)
+                var checks = new Dictionary<string, bool>
+                {
+                    { "Enciende", CHK_Encendido.Checked }, { "Apagado", CHK_Apagado.Checked },
+                    { "Golpes", CHK_Golpes.Checked }, { "Humedad", CHK_Humedad.Checked },
+                    { "Sin SIM", CHK_SinSim.Checked }, { "Con Funda", CHK_Accesorios.Checked },
+                    { "Pantalla", CHK_PantallaBien.Checked }, { "Táctil", CHK_TactilBien.Checked }
+                };
+                var revisiones = Registro_Movimientos.GetPuntosRevision()
+                    .Where(p => checks.ContainsKey(p.Nombre))
+                    .Select(p => new Revision_Equipo
                     {
-                        // string telefono = cliente.Telefono;
-                        string nombreCliente = cliente.Apeynom;
+                        IdPuntoRevision = p.Id,
+                        Resultado = checks[p.Nombre]
+                            ? ((p.Nombre == "Golpes" || p.Nombre == "Humedad") ? "Dañado" : "Bien")
+                            : ((p.Nombre == "Golpes" || p.Nombre == "Humedad") ? "Bien" : "No probado")
+                    }).ToList();
 
-                        // ... aquí usas el teléfono para armar la URL de WhatsApp ...
-                    }
-                    string numeroOrdenFormateado = idOrden.ToString("D6");
-                    string telefonoLimpios = cliente.Telefono_Alternativo.Replace(" ", "").Replace("-", "").Replace("+", "");
-                    //string mensaje = $"Hola {cliente.Apeynom}, tu equipo {ddlModelo.SelectedItem.Text} ingresó al taller de RD solution's.";
-                    string mensaje = $"¡Hola {cliente.Apeynom}! Te escribimos de RD solution's. " +
-                          $"Te confirmamos que ingresó tu equipo ({ddlModelo.SelectedItem.Text}) con la orden N° {numeroOrdenFormateado}. " +
-                          $"Motivo: {falla}. " +
-                          $"En breve te estaremos contactando para informarte el presupuesto. ¡Gracias por confiar en nosotros!";
+                int idOrden = nuevoMovimiento.RegistroMovimiento_SaveConEquipo(equipo, revisiones, usuario);
 
-                    // ==========================================
-                    // OPCIÓN A: Enlace directo wa.me (Activo)
-                    // ==========================================
-                    // Guardas la orden...
-                    string urlWhatsApp = $"https://wa.me/{telefonoLimpios}?text={Uri.EscapeDataString(mensaje)}";
 
-                    // Asignamos el link al botón del modal
-                    lnkWhatsAppModal.HRef = urlWhatsApp;
 
-                    // Inyectamos el link directamente en el elemento mediante JavaScript y abrimos el modal
-                    string script = $"document.getElementById('{lnkWhatsAppModal.ClientID}').href = '{urlWhatsApp}'; $('#modalExito').modal('show');";
-                    ScriptManager.RegisterStartupScript(this, this.GetType(), "MostrarModalWsp", script, true);
-
-                    // ==========================================
-                    // Para generar el reporte de la orden en PDF, puedes redirigir a Comprobante.aspx con el ID encriptado
-                    string idordenencriptado = FwkCrypto.EncryptQueryString(idOrden.ToString());
-                    string urlReporte = "Comprobante.aspx?Id=" + idordenencriptado;
-                    ScriptManager.RegisterStartupScript(this, GetType(), "openReport",
-                     $"setTimeout(function() {{ window.open('{urlReporte}', '_blank'); }}, 100);", true);
-                    // ==========================================
-
-                    /*
-                    // Para usar esta opción asíncrona, asegúrate de que el método contenedor sea async o usa .Wait() / .Result
-                    bool enviado = WhatsAppService.EnviarMensajeAsync(telefono, mensaje).Result;
-                    */
-                }
-                else if (idOrden > 0)
+                if (idOrden > 0)
                 {
-                    string idordenencriptado = FwkCrypto.EncryptQueryString(idOrden.ToString());
-                    string urlReporte = "Comprobante.aspx?Id=" + idordenencriptado;
-                    ScriptManager.RegisterStartupScript(this, GetType(), "openReport",
-                     $"setTimeout(function() {{ window.open('{urlReporte}', '_blank'); }}, 100);", true);
-                    Response.Redirect(Request.RawUrl);
-                    LimpiarCamposOrden();
+                    string idOrdenEncriptado = FwkCrypto.EncryptQueryString(idOrden.ToString());
+                    lnkComprobante.HRef = "Comprobante.aspx?Id=" + idOrdenEncriptado;
+                    lnkWhatsAppModal.Visible = false;
+
+                    if (CHK_AvisoWhatsapp.Checked)
+                    {
+                        Cliente cliente = Cliente.ObtenerPorId(idCliente);
+                        string telefono = cliente == null ? null : cliente.Telefono_Alternativo;
+                        if (!string.IsNullOrWhiteSpace(telefono))
+                        {
+                            string telefonoLimpio = telefono.Replace(" ", "").Replace("-", "").Replace("+", "");
+                            string numeroOrdenFormateado = idOrden.ToString("D6");
+                            string mensaje = $"¡Hola {cliente.Apeynom}! Te escribimos de RD solution's. " +
+                                $"Te confirmamos que ingresó tu equipo ({ddlModelo.SelectedItem.Text}) con la orden N° {numeroOrdenFormateado}. " +
+                                $"Motivo: {falla}. En breve te estaremos contactando para informarte el presupuesto. ¡Gracias por confiar en nosotros!";
+                            lnkWhatsAppModal.HRef = "https://wa.me/" + telefonoLimpio + "?text=" + Uri.EscapeDataString(mensaje);
+                            lnkWhatsAppModal.Visible = true;
+                        }
+                    }
+
+                    ScriptManager.RegisterStartupScript(this, GetType(), "MostrarModalExito",
+                        "$('#modalExito').modal('show');", true);
                 }
                 else
                 {
                     this.MostrarMensajeValidacion("No se pudo crear la orden con los datos ingresados.Intentenuevamente");
                 }
-
-                //Response.Redirect(url);
-                // Response.Redirect("Comprobante.aspx?id={idordenencriptado}");
 
             }
             catch (Exception ex)
@@ -319,8 +323,7 @@ namespace SolucionBase.Taller
             pnlBoxCliente.Visible = true;
         }
         private void PrepararPanelParaAlta()
-        {
-            ddlCliente.SelectItemWithValue(-1);
+        {            
             // 1. Limpiar campos y ID
             hfClienteId.Value = "0";
             TB_NombreApellido.Text = "";

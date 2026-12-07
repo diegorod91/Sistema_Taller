@@ -177,6 +177,16 @@ document.addEventListener("DOMContentLoaded", function () {
 
 // Lógica al confirmar el patrón trazado (Único momento donde se escribe en el TextBox)
 document.addEventListener("DOMContentLoaded", function () {
+    // Este archivo se declara desde el contenido de la página; la master carga
+    // jQuery después del contenido. Esperar a load evita usar $ antes de tiempo.
+    window.addEventListener("load", function () {
+        if (!window.jQuery) return;
+        $('#ModalAltaMarca, #modalAltaModelo').on('hidden.bs.modal', function () {
+            $('body').removeClass('modal-open');
+            $('.modal-backdrop').remove();
+        });
+    }, { once: true });
+
     let btnConfirmar = document.getElementById('btnConfirmarPatron');
     if (btnConfirmar) {
         btnConfirmar.addEventListener('click', function () {

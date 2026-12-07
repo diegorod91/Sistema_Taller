@@ -4,7 +4,17 @@
   <edmx:Runtime>
     <!-- SSDL content -->
     <edmx:StorageModels>
-      <Schema Namespace="Model.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+    <Schema Namespace="Model.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Accesorio_EquipoOrden">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IdEquipoOrden" Type="int" Nullable="false" />
+          <Property Name="IdAccesorio" Type="int" Nullable="false" />
+          <Property Name="Cantidad" Type="int" Nullable="false" />
+          <Property Name="Estado" Type="nvarchar" MaxLength="200" />
+        </EntityType>
         <EntityType Name="Auditoria">
           <Key>
             <PropertyRef Name="Id" />
@@ -16,6 +26,23 @@
           <Property Name="Tabla" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="IdAfectado" Type="int" />
           <Property Name="Original" Type="xml" />
+        </EntityType>
+        <EntityType Name="Catalogo_Accesorio">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nombre" Type="nvarchar" MaxLength="80" Nullable="false" />
+          <Property Name="Activo" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Catalogo_PuntoRevision">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nombre" Type="nvarchar" MaxLength="80" Nullable="false" />
+          <Property Name="Activo" Type="bit" Nullable="false" />
+          <Property Name="Orden" Type="int" Nullable="false" />
         </EntityType>
         <EntityType Name="Categoria">
           <Key>
@@ -60,12 +87,36 @@
           <Property Name="PrecioAplicado" Type="decimal" Precision="12" Scale="2" Nullable="false" />
           <Property Name="Subtotal" Type="decimal" Precision="12" Scale="2" Nullable="false" />
         </EntityType>
+        <EntityType Name="Equipo_Orden">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IdRegistroMovimiento" Type="int" Nullable="false" />
+          <Property Name="Color" Type="nvarchar" MaxLength="50" />
+          <Property Name="IMEI1" Type="nvarchar" MaxLength="30" />
+          <Property Name="IMEI2" Type="nvarchar" MaxLength="30" />
+          <Property Name="NumeroSerie" Type="nvarchar" MaxLength="80" />
+          <Property Name="FallaReportada" Type="nvarchar(max)" />
+          <Property Name="ObservacionTecnica" Type="nvarchar(max)" />
+          <Property Name="FechaAlta" Type="datetime2" Precision="0" Nullable="false" />
+        </EntityType>
         <EntityType Name="Estado">
           <Key>
             <PropertyRef Name="Id" />
           </Key>
           <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="Nombre" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Foto_EquipoOrden">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IdEquipoOrden" Type="int" Nullable="false" />
+          <Property Name="RutaArchivo" Type="nvarchar" MaxLength="500" Nullable="false" />
+          <Property Name="Descripcion" Type="nvarchar" MaxLength="250" />
+          <Property Name="FechaAlta" Type="datetime2" Precision="0" Nullable="false" />
         </EntityType>
         <EntityType Name="Marca">
           <Key>
@@ -99,6 +150,7 @@
           <Property Name="AnticipoCliente" Type="decimal" Precision="18" Scale="2" />
           <Property Name="Total" Type="decimal" Precision="18" Scale="2" />
           <Property Name="IdEstado" Type="int" Nullable="false" />
+          <Property Name="Clave" Type="nvarchar" MaxLength="50" />
           <Property Name="FechaModificacion" Type="datetime" />
         </EntityType>
         <EntityType Name="Registro_Tareas">
@@ -111,6 +163,16 @@
           <Property Name="DescripcionTarea" Type="nvarchar(max)" Nullable="false" />
           <Property Name="Usuario" Type="varchar" MaxLength="100" Nullable="false" />
           <Property Name="FechaRegistro" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Revision_Equipo">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IdEquipoOrden" Type="int" Nullable="false" />
+          <Property Name="IdPuntoRevision" Type="int" Nullable="false" />
+          <Property Name="Resultado" Type="nvarchar" MaxLength="30" />
+          <Property Name="Observacion" Type="nvarchar" MaxLength="500" />
         </EntityType>
         <EntityType Name="Servicio_Repuesto">
           <Key>
@@ -140,6 +202,30 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_Accesorio_EquipoOrden_Catalogo">
+          <End Role="Catalogo_Accesorio" Type="Self.Catalogo_Accesorio" Multiplicity="1" />
+          <End Role="Accesorio_EquipoOrden" Type="Self.Accesorio_EquipoOrden" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Catalogo_Accesorio">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Accesorio_EquipoOrden">
+              <PropertyRef Name="IdAccesorio" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Accesorio_EquipoOrden_Equipo">
+          <End Role="Equipo_Orden" Type="Self.Equipo_Orden" Multiplicity="1" />
+          <End Role="Accesorio_EquipoOrden" Type="Self.Accesorio_EquipoOrden" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Equipo_Orden">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Accesorio_EquipoOrden">
+              <PropertyRef Name="IdEquipoOrden" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_Detalle_Registro">
           <End Role="Registro_Movimientos" Type="Self.Registro_Movimientos" Multiplicity="1">
             <OnDelete Action="Cascade" />
@@ -163,6 +249,30 @@
             </Principal>
             <Dependent Role="DetalleMovimiento">
               <PropertyRef Name="IdServicioProducto" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Equipo_Orden_Registro_Movimientos">
+          <End Role="Registro_Movimientos" Type="Self.Registro_Movimientos" Multiplicity="1" />
+          <End Role="Equipo_Orden" Type="Self.Equipo_Orden" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Registro_Movimientos">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Equipo_Orden">
+              <PropertyRef Name="IdRegistroMovimiento" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Foto_EquipoOrden_Equipo">
+          <End Role="Equipo_Orden" Type="Self.Equipo_Orden" Multiplicity="1" />
+          <End Role="Foto_EquipoOrden" Type="Self.Foto_EquipoOrden" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Equipo_Orden">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Foto_EquipoOrden">
+              <PropertyRef Name="IdEquipoOrden" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -226,6 +336,30 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_Revision_Equipo_Catalogo">
+          <End Role="Catalogo_PuntoRevision" Type="Self.Catalogo_PuntoRevision" Multiplicity="1" />
+          <End Role="Revision_Equipo" Type="Self.Revision_Equipo" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Catalogo_PuntoRevision">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Revision_Equipo">
+              <PropertyRef Name="IdPuntoRevision" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Revision_Equipo_Equipo_Orden">
+          <End Role="Equipo_Orden" Type="Self.Equipo_Orden" Multiplicity="1" />
+          <End Role="Revision_Equipo" Type="Self.Revision_Equipo" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Equipo_Orden">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Revision_Equipo">
+              <PropertyRef Name="IdEquipoOrden" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Function Name="Categoria_Save" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="XML" Type="xml" Mode="In" />
           <Parameter Name="xmlUsuario" Type="xml" Mode="In" />
@@ -276,29 +410,41 @@
           <Parameter Name="ImgLogo" Type="varchar" Mode="In" />
           <Parameter Name="XmlUsuario" Type="xml" Mode="In" />
         </Function>
-
         <Function Name="Taller_Update" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="XML" Type="xml" Mode="In" />
-          <Parameter Name="ImgLogo" Type="varchar" Mode="In" />
-          <Parameter Name="XmlUsuario" Type="xml" Mode="In" />
+          <Parameter Name="xmlUsuario" Type="xml" Mode="In" />
+          <Parameter Name="LogoUrl" Type="varchar" Mode="In" />
         </Function>
-
         <EntityContainer Name="ModelStoreContainer">
+          <EntitySet Name="Accesorio_EquipoOrden" EntityType="Self.Accesorio_EquipoOrden" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Auditoria" EntityType="Self.Auditoria" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Catalogo_Accesorio" EntityType="Self.Catalogo_Accesorio" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Catalogo_PuntoRevision" EntityType="Self.Catalogo_PuntoRevision" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Categoria" EntityType="Self.Categoria" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Cliente" EntityType="Self.Cliente" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ConfiguracionTaller" EntityType="Self.ConfiguracionTaller" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DetalleMovimiento" EntityType="Self.DetalleMovimiento" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Equipo_Orden" EntityType="Self.Equipo_Orden" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Estado" EntityType="Self.Estado" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Foto_EquipoOrden" EntityType="Self.Foto_EquipoOrden" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Marca" EntityType="Self.Marca" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Modelo" EntityType="Self.Modelo" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Registro_Movimientos" EntityType="Self.Registro_Movimientos" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Registro_Tareas" EntityType="Self.Registro_Tareas" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Revision_Equipo" EntityType="Self.Revision_Equipo" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Servicio_Repuesto" EntityType="Self.Servicio_Repuesto" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TipoOperacion" EntityType="Self.TipoOperacion" Schema="dbo" store:Type="Tables" />
           <AssociationSet Name="FK__Registro___IdReg__1C873BEC" Association="Self.FK__Registro___IdReg__1C873BEC">
             <End Role="Registro_Movimientos" EntitySet="Registro_Movimientos" />
             <End Role="Registro_Tareas" EntitySet="Registro_Tareas" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Accesorio_EquipoOrden_Catalogo" Association="Self.FK_Accesorio_EquipoOrden_Catalogo">
+            <End Role="Catalogo_Accesorio" EntitySet="Catalogo_Accesorio" />
+            <End Role="Accesorio_EquipoOrden" EntitySet="Accesorio_EquipoOrden" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Accesorio_EquipoOrden_Equipo" Association="Self.FK_Accesorio_EquipoOrden_Equipo">
+            <End Role="Equipo_Orden" EntitySet="Equipo_Orden" />
+            <End Role="Accesorio_EquipoOrden" EntitySet="Accesorio_EquipoOrden" />
           </AssociationSet>
           <AssociationSet Name="FK_Detalle_Registro" Association="Self.FK_Detalle_Registro">
             <End Role="Registro_Movimientos" EntitySet="Registro_Movimientos" />
@@ -307,6 +453,14 @@
           <AssociationSet Name="FK_Detalle_ServicioProducto" Association="Self.FK_Detalle_ServicioProducto">
             <End Role="Servicio_Repuesto" EntitySet="Servicio_Repuesto" />
             <End Role="DetalleMovimiento" EntitySet="DetalleMovimiento" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Equipo_Orden_Registro_Movimientos" Association="Self.FK_Equipo_Orden_Registro_Movimientos">
+            <End Role="Registro_Movimientos" EntitySet="Registro_Movimientos" />
+            <End Role="Equipo_Orden" EntitySet="Equipo_Orden" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Foto_EquipoOrden_Equipo" Association="Self.FK_Foto_EquipoOrden_Equipo">
+            <End Role="Equipo_Orden" EntitySet="Equipo_Orden" />
+            <End Role="Foto_EquipoOrden" EntitySet="Foto_EquipoOrden" />
           </AssociationSet>
           <AssociationSet Name="FK_Modelo_Categoria" Association="Self.FK_Modelo_Categoria">
             <End Role="Categoria" EntitySet="Categoria" />
@@ -328,9 +482,16 @@
             <End Role="TipoOperacion" EntitySet="TipoOperacion" />
             <End Role="Registro_Movimientos" EntitySet="Registro_Movimientos" />
           </AssociationSet>
+          <AssociationSet Name="FK_Revision_Equipo_Catalogo" Association="Self.FK_Revision_Equipo_Catalogo">
+            <End Role="Catalogo_PuntoRevision" EntitySet="Catalogo_PuntoRevision" />
+            <End Role="Revision_Equipo" EntitySet="Revision_Equipo" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Revision_Equipo_Equipo_Orden" Association="Self.FK_Revision_Equipo_Equipo_Orden">
+            <End Role="Equipo_Orden" EntitySet="Equipo_Orden" />
+            <End Role="Revision_Equipo" EntitySet="Revision_Equipo" />
+          </AssociationSet>
         </EntityContainer>
-      </Schema>
-    </edmx:StorageModels>
+      </Schema></edmx:StorageModels>
     <!-- CSDL content -->
     <edmx:ConceptualModels>
       <Schema Namespace="Model" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
@@ -430,6 +591,8 @@
           <Property Name="AnticipoCliente" Type="Decimal" Precision="18" Scale="2" />
           <Property Name="FechaModificacion" Type="DateTime" Precision="3" />
           <NavigationProperty Name="Registro_Tareas" Relationship="Model.FK__Registro___IdReg__1C873BEC" FromRole="Registro_Movimientos" ToRole="Registro_Tareas" />
+          <NavigationProperty Name="Equipo_Orden" Relationship="Model.FK_Equipo_Orden_Registro_Movimientos" FromRole="Registro_Movimientos" ToRole="Equipo_Orden" />
+          <Property Name="Clave" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="Servicio_Repuesto">
           <Key>
@@ -616,8 +779,8 @@
 
           <FunctionImport Name="Taller_Update" ReturnType="Collection(Int32)">
             <Parameter Name="XML" Mode="In" Type="String" />
-            <Parameter Name="ImgLogo" Mode="In" Type="String" />
-            <Parameter Name="XmlUsuario" Mode="In" Type="String" />
+            <Parameter Name="xmlUsuario" Mode="In" Type="String" />
+            <Parameter Name="LogoUrl" Mode="In" Type="String" />
           </FunctionImport>
           <EntitySet Name="Registro_Tareas" EntityType="Model.Registro_Tareas" />
           <AssociationSet Name="FK__Registro___IdReg__1C873BEC" Association="Model.FK__Registro___IdReg__1C873BEC">
@@ -625,6 +788,36 @@
             <End Role="Registro_Tareas" EntitySet="Registro_Tareas" />
           </AssociationSet>
           <EntitySet Name="ConfiguracionTaller" EntityType="Model.ConfiguracionTaller" />
+          <EntitySet Name="Accesorio_EquipoOrden" EntityType="Model.Accesorio_EquipoOrden" />
+          <EntitySet Name="Catalogo_Accesorio" EntityType="Model.Catalogo_Accesorio" />
+          <EntitySet Name="Catalogo_PuntoRevision" EntityType="Model.Catalogo_PuntoRevision" />
+          <EntitySet Name="Equipo_Orden" EntityType="Model.Equipo_Orden" />
+          <EntitySet Name="Foto_EquipoOrden" EntityType="Model.Foto_EquipoOrden" />
+          <EntitySet Name="Revision_Equipo" EntityType="Model.Revision_Equipo" />
+          <AssociationSet Name="FK_Accesorio_EquipoOrden_Catalogo" Association="Model.FK_Accesorio_EquipoOrden_Catalogo">
+            <End Role="Catalogo_Accesorio" EntitySet="Catalogo_Accesorio" />
+            <End Role="Accesorio_EquipoOrden" EntitySet="Accesorio_EquipoOrden" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Accesorio_EquipoOrden_Equipo" Association="Model.FK_Accesorio_EquipoOrden_Equipo">
+            <End Role="Equipo_Orden" EntitySet="Equipo_Orden" />
+            <End Role="Accesorio_EquipoOrden" EntitySet="Accesorio_EquipoOrden" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Revision_Equipo_Catalogo" Association="Model.FK_Revision_Equipo_Catalogo">
+            <End Role="Catalogo_PuntoRevision" EntitySet="Catalogo_PuntoRevision" />
+            <End Role="Revision_Equipo" EntitySet="Revision_Equipo" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Equipo_Orden_Registro_Movimientos" Association="Model.FK_Equipo_Orden_Registro_Movimientos">
+            <End Role="Registro_Movimientos" EntitySet="Registro_Movimientos" />
+            <End Role="Equipo_Orden" EntitySet="Equipo_Orden" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Foto_EquipoOrden_Equipo" Association="Model.FK_Foto_EquipoOrden_Equipo">
+            <End Role="Equipo_Orden" EntitySet="Equipo_Orden" />
+            <End Role="Foto_EquipoOrden" EntitySet="Foto_EquipoOrden" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Revision_Equipo_Equipo_Orden" Association="Model.FK_Revision_Equipo_Equipo_Orden">
+            <End Role="Equipo_Orden" EntitySet="Equipo_Orden" />
+            <End Role="Revision_Equipo" EntitySet="Revision_Equipo" />
+          </AssociationSet>
         </EntityContainer>
         <Association Name="FK_Modelo_Categoria">
           <End Type="Model.Categoria" Role="Categoria" Multiplicity="0..1" />
@@ -674,6 +867,150 @@
           <Property Name="ImgLogo" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
           <Property Name="FechaRegistro" Type="DateTime" Precision="3" />
         </EntityType>
+        <EntityType Name="Accesorio_EquipoOrden">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IdEquipoOrden" Type="Int32" Nullable="false" />
+          <Property Name="IdAccesorio" Type="Int32" Nullable="false" />
+          <Property Name="Cantidad" Type="Int32" Nullable="false" />
+          <Property Name="Estado" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Catalogo_Accesorio" Relationship="Model.FK_Accesorio_EquipoOrden_Catalogo" FromRole="Accesorio_EquipoOrden" ToRole="Catalogo_Accesorio" />
+          <NavigationProperty Name="Equipo_Orden" Relationship="Model.FK_Accesorio_EquipoOrden_Equipo" FromRole="Accesorio_EquipoOrden" ToRole="Equipo_Orden" />
+        </EntityType>
+        <EntityType Name="Catalogo_Accesorio">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nombre" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="Activo" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="Accesorio_EquipoOrden" Relationship="Model.FK_Accesorio_EquipoOrden_Catalogo" FromRole="Catalogo_Accesorio" ToRole="Accesorio_EquipoOrden" />
+        </EntityType>
+        <EntityType Name="Catalogo_PuntoRevision">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nombre" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="Activo" Type="Boolean" Nullable="false" />
+          <Property Name="Orden" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Revision_Equipo" Relationship="Model.FK_Revision_Equipo_Catalogo" FromRole="Catalogo_PuntoRevision" ToRole="Revision_Equipo" />
+        </EntityType>
+        <EntityType Name="Equipo_Orden">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IdRegistroMovimiento" Type="Int32" Nullable="false" />
+          <Property Name="Color" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="IMEI1" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="IMEI2" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="NumeroSerie" Type="String" MaxLength="80" FixedLength="false" Unicode="true" />
+          <Property Name="FallaReportada" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="ObservacionTecnica" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="FechaAlta" Type="DateTime" Nullable="false" Precision="0" />
+          <NavigationProperty Name="Accesorio_EquipoOrden" Relationship="Model.FK_Accesorio_EquipoOrden_Equipo" FromRole="Equipo_Orden" ToRole="Accesorio_EquipoOrden" />
+          <NavigationProperty Name="Registro_Movimientos" Relationship="Model.FK_Equipo_Orden_Registro_Movimientos" FromRole="Equipo_Orden" ToRole="Registro_Movimientos" />
+          <NavigationProperty Name="Foto_EquipoOrden" Relationship="Model.FK_Foto_EquipoOrden_Equipo" FromRole="Equipo_Orden" ToRole="Foto_EquipoOrden" />
+          <NavigationProperty Name="Revision_Equipo" Relationship="Model.FK_Revision_Equipo_Equipo_Orden" FromRole="Equipo_Orden" ToRole="Revision_Equipo" />
+        </EntityType>
+        <EntityType Name="Foto_EquipoOrden">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IdEquipoOrden" Type="Int32" Nullable="false" />
+          <Property Name="RutaArchivo" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Descripcion" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="FechaAlta" Type="DateTime" Nullable="false" Precision="0" />
+          <NavigationProperty Name="Equipo_Orden" Relationship="Model.FK_Foto_EquipoOrden_Equipo" FromRole="Foto_EquipoOrden" ToRole="Equipo_Orden" />
+        </EntityType>
+        <EntityType Name="Revision_Equipo">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IdEquipoOrden" Type="Int32" Nullable="false" />
+          <Property Name="IdPuntoRevision" Type="Int32" Nullable="false" />
+          <Property Name="Resultado" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="Observacion" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Catalogo_PuntoRevision" Relationship="Model.FK_Revision_Equipo_Catalogo" FromRole="Revision_Equipo" ToRole="Catalogo_PuntoRevision" />
+          <NavigationProperty Name="Equipo_Orden" Relationship="Model.FK_Revision_Equipo_Equipo_Orden" FromRole="Revision_Equipo" ToRole="Equipo_Orden" />
+        </EntityType>
+        <Association Name="FK_Accesorio_EquipoOrden_Catalogo">
+          <End Type="Model.Catalogo_Accesorio" Role="Catalogo_Accesorio" Multiplicity="1" />
+          <End Type="Model.Accesorio_EquipoOrden" Role="Accesorio_EquipoOrden" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Catalogo_Accesorio">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Accesorio_EquipoOrden">
+              <PropertyRef Name="IdAccesorio" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Accesorio_EquipoOrden_Equipo">
+          <End Type="Model.Equipo_Orden" Role="Equipo_Orden" Multiplicity="1" />
+          <End Type="Model.Accesorio_EquipoOrden" Role="Accesorio_EquipoOrden" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Equipo_Orden">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Accesorio_EquipoOrden">
+              <PropertyRef Name="IdEquipoOrden" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Revision_Equipo_Catalogo">
+          <End Type="Model.Catalogo_PuntoRevision" Role="Catalogo_PuntoRevision" Multiplicity="1" />
+          <End Type="Model.Revision_Equipo" Role="Revision_Equipo" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Catalogo_PuntoRevision">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Revision_Equipo">
+              <PropertyRef Name="IdPuntoRevision" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Equipo_Orden_Registro_Movimientos">
+          <End Type="Model.Registro_Movimientos" Role="Registro_Movimientos" Multiplicity="1" />
+          <End Type="Model.Equipo_Orden" Role="Equipo_Orden" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Registro_Movimientos">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Equipo_Orden">
+              <PropertyRef Name="IdRegistroMovimiento" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Foto_EquipoOrden_Equipo">
+          <End Type="Model.Equipo_Orden" Role="Equipo_Orden" Multiplicity="1" />
+          <End Type="Model.Foto_EquipoOrden" Role="Foto_EquipoOrden" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Equipo_Orden">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Foto_EquipoOrden">
+              <PropertyRef Name="IdEquipoOrden" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Revision_Equipo_Equipo_Orden">
+          <End Type="Model.Equipo_Orden" Role="Equipo_Orden" Multiplicity="1" />
+          <End Type="Model.Revision_Equipo" Role="Revision_Equipo" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Equipo_Orden">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Revision_Equipo">
+              <PropertyRef Name="IdEquipoOrden" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -757,6 +1094,7 @@
           <EntitySetMapping Name="Registro_Movimientos">
             <EntityTypeMapping TypeName="Model.Registro_Movimientos">
               <MappingFragment StoreEntitySet="Registro_Movimientos">
+                <ScalarProperty Name="Clave" ColumnName="Clave" />
                 <ScalarProperty Name="FechaModificacion" ColumnName="FechaModificacion" />
                 <ScalarProperty Name="AnticipoCliente" ColumnName="AnticipoCliente" />
                 <ScalarProperty Name="PresupuestoInicial" ColumnName="PresupuestoInicial" />
@@ -829,6 +1167,73 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="Accesorio_EquipoOrden">
+            <EntityTypeMapping TypeName="Model.Accesorio_EquipoOrden">
+              <MappingFragment StoreEntitySet="Accesorio_EquipoOrden">
+                <ScalarProperty Name="Estado" ColumnName="Estado" />
+                <ScalarProperty Name="Cantidad" ColumnName="Cantidad" />
+                <ScalarProperty Name="IdAccesorio" ColumnName="IdAccesorio" />
+                <ScalarProperty Name="IdEquipoOrden" ColumnName="IdEquipoOrden" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Catalogo_Accesorio">
+            <EntityTypeMapping TypeName="Model.Catalogo_Accesorio">
+              <MappingFragment StoreEntitySet="Catalogo_Accesorio">
+                <ScalarProperty Name="Activo" ColumnName="Activo" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Catalogo_PuntoRevision">
+            <EntityTypeMapping TypeName="Model.Catalogo_PuntoRevision">
+              <MappingFragment StoreEntitySet="Catalogo_PuntoRevision">
+                <ScalarProperty Name="Orden" ColumnName="Orden" />
+                <ScalarProperty Name="Activo" ColumnName="Activo" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Equipo_Orden">
+            <EntityTypeMapping TypeName="Model.Equipo_Orden">
+              <MappingFragment StoreEntitySet="Equipo_Orden">
+                <ScalarProperty Name="FechaAlta" ColumnName="FechaAlta" />
+                <ScalarProperty Name="ObservacionTecnica" ColumnName="ObservacionTecnica" />
+                <ScalarProperty Name="FallaReportada" ColumnName="FallaReportada" />
+                <ScalarProperty Name="NumeroSerie" ColumnName="NumeroSerie" />
+                <ScalarProperty Name="IMEI2" ColumnName="IMEI2" />
+                <ScalarProperty Name="IMEI1" ColumnName="IMEI1" />
+                <ScalarProperty Name="Color" ColumnName="Color" />
+                <ScalarProperty Name="IdRegistroMovimiento" ColumnName="IdRegistroMovimiento" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Foto_EquipoOrden">
+            <EntityTypeMapping TypeName="Model.Foto_EquipoOrden">
+              <MappingFragment StoreEntitySet="Foto_EquipoOrden">
+                <ScalarProperty Name="FechaAlta" ColumnName="FechaAlta" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+                <ScalarProperty Name="RutaArchivo" ColumnName="RutaArchivo" />
+                <ScalarProperty Name="IdEquipoOrden" ColumnName="IdEquipoOrden" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Revision_Equipo">
+            <EntityTypeMapping TypeName="Model.Revision_Equipo">
+              <MappingFragment StoreEntitySet="Revision_Equipo">
+                <ScalarProperty Name="Observacion" ColumnName="Observacion" />
+                <ScalarProperty Name="Resultado" ColumnName="Resultado" />
+                <ScalarProperty Name="IdPuntoRevision" ColumnName="IdPuntoRevision" />
+                <ScalarProperty Name="IdEquipoOrden" ColumnName="IdEquipoOrden" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
 
         </EntityContainerMapping>
       </Mapping>
@@ -873,6 +1278,18 @@
         <EntityTypeShape EntityType="Model.Registro_Tareas" Width="1.5" PointX="5.25" PointY="12" />
         <AssociationConnector Association="Model.FK__Registro___IdReg__1C873BEC" />
         <EntityTypeShape EntityType="Model.ConfiguracionTaller" Width="1.5" PointX="8.375" PointY="9.75" />
+        <EntityTypeShape EntityType="Model.Accesorio_EquipoOrden" Width="1.5" PointX="10.5" PointY="16.125" />
+        <EntityTypeShape EntityType="Model.Catalogo_Accesorio" Width="1.5" PointX="8.25" PointY="13.375" />
+        <EntityTypeShape EntityType="Model.Catalogo_PuntoRevision" Width="1.5" PointX="5.25" PointY="20.25" />
+        <EntityTypeShape EntityType="Model.Equipo_Orden" Width="1.5" PointX="5.25" PointY="15.5" />
+        <EntityTypeShape EntityType="Model.Foto_EquipoOrden" Width="1.5" PointX="7.5" PointY="22.5" />
+        <EntityTypeShape EntityType="Model.Revision_Equipo" Width="1.5" PointX="7.5" PointY="16.125" />
+        <AssociationConnector Association="Model.FK_Accesorio_EquipoOrden_Catalogo" />
+        <AssociationConnector Association="Model.FK_Accesorio_EquipoOrden_Equipo" />
+        <AssociationConnector Association="Model.FK_Revision_Equipo_Catalogo" />
+        <AssociationConnector Association="Model.FK_Equipo_Orden_Registro_Movimientos" />
+        <AssociationConnector Association="Model.FK_Foto_EquipoOrden_Equipo" />
+        <AssociationConnector Association="Model.FK_Revision_Equipo_Equipo_Orden" />
       </Diagram>
     </Diagrams>
   </Designer>
